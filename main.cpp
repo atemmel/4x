@@ -72,8 +72,10 @@ Array<BuyableProduction> buyable_items = {
 };
 
 auto within(Rectangle rect, Vector2 pt) -> bool {
-    return rect.x <= pt.x && rect.x + rect.width >= pt.x && rect.y <= pt.y &&
-           rect.y + rect.height >= pt.y;
+    return rect.x <= pt.x                  //
+           && rect.x + rect.width >= pt.x  //
+           && rect.y <= pt.y               //
+           && rect.y + rect.height >= pt.y;
 }
 
 auto rect_from_cell(int x, int y) -> Rectangle {
