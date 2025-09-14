@@ -55,9 +55,11 @@ auto get_drawer_x() -> int {
     return menu_x;
 }
 
-int gold = 100;
-Array<Array<Cell>> cells;
+int gold                               = 100;
+Array<Array<Cell>> cells               = {};
 MenuMode menu_mode                     = NoMenu;
+Array<Unit> units                      = {};
+Unit *active_unit                      = nullptr;
 Array<BuyableProduction> buyable_items = {
     {
         .name = "Worker",
@@ -68,8 +70,6 @@ Array<BuyableProduction> buyable_items = {
         .cost = 50,
     },
 };
-Array<Unit> units;
-Unit *active_unit = nullptr;
 
 auto within(Rectangle rect, Vector2 pt) -> bool {
     return rect.x <= pt.x && rect.x + rect.width >= pt.x && rect.y <= pt.y &&
